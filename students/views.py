@@ -1,5 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
 from .models import Student
+from .forms import StudentForm
 
 
 def home(request):
@@ -24,20 +26,18 @@ def student_list(request):
 
 def student_create(request):
     if request.method == 'POST':
-        student = Student(
-            registration_number=request.POST.get('registration_number'),
-            first_name=request.POST.get('first_name'),
-            last_name=request.POST.get('last_name'),
-            email=request.POST.get('email'),
-            date_of_birth=request.POST.get('date_of_birth'),
-            admission_date=request.POST.get('admission_date'),
-            is_active=request.POST.get('is_active') == 'on'
-        )
+        form = StudentForm(request.POST)
 
-        student.save()
-        return redirect('students:list')
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Student registered successfully.')
+            return redirect('students:list')
+    else:
+        form = StudentForm()
 
-    return render(request, 'students/student_form.html')
+    return render(request, 'students/student_form.html', {
+        'form': form
+    })
 
 
 def student_detail(request, pk):
@@ -52,18 +52,17 @@ def student_update(request, pk):
     student = get_object_or_404(Student, pk=pk)
 
     if request.method == 'POST':
-        student.registration_number = request.POST.get('registration_number')
-        student.first_name = request.POST.get('first_name')
-        student.last_name = request.POST.get('last_name')
-        student.email = request.POST.get('email')
-        student.date_of_birth = request.POST.get('date_of_birth')
-        student.admission_date = request.POST.get('admission_date')
-        student.is_active = request.POST.get('is_active') == 'on'
+        form = StudentForm(request.POST, instance=student)
 
-        student.save()
-        return redirect('students:detail', pk=student.pk)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Student details updated successfully.')
+            return redirect('students:detail', pk=student.pk)
+    else:
+        form = StudentForm(instance=student)
 
     return render(request, 'students/student_form.html', {
+        'form': form,
         'student': student
     })
 
@@ -73,11 +72,13 @@ def student_delete(request, pk):
 
     if request.method == 'POST':
         student.delete()
+        messages.success(request, 'Student deleted successfully.')
         return redirect('students:list')
 
     return render(request, 'students/student_confirm_delete.html', {
         'student': student
     })
+
 
 def custom_404(request, exception):
     return render(request, '404.html', status=404)
