@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Department Details{% endblock %}
+
+{% block content %}
+
+<h1>Department Details</h1>
+
+<p><strong>Department Code:</strong> {{ department.code }}</p>
+
+<p><strong>Department Name:</strong> {{ department.name }}</p>
+
+<p><strong>Head of Department:</strong> {{ department.head_of_department }}</p>
+
+<hr>
+
+<h2>Students in this Department</h2>
+
+<ul>
+    {% for student in department.students.all %}
+        <li>
+            {{ student.registration_number }} -
+            {{ student.first_name }} {{ student.last_name }}
+        </li>
+    {% empty %}
+        <li>No students assigned to this department.</li>
+    {% endfor %}
+</ul>
+
+<h2>Courses Offered</h2>
+
+<ul>
+    {% for course in department.courses.all %}
+        <li>{{ course.code }} - {{ course.title }}</li>
+    {% empty %}
+        <li>No courses available in this department.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'students:home' %}">Back to Dashboard</a>
+
+{% endblock %}

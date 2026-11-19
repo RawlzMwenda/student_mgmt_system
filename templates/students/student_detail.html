@@ -22,6 +22,33 @@
     {% endif %}
 </p>
 
+<hr>
+
+<h2>Academic Information</h2>
+
+<p><strong>Department:</strong>
+    {{ student.department|default:"Not assigned" }}
+</p>
+
+<p><strong>Enrolled Courses:</strong></p>
+<ul>
+    {% for course in student.courses.all %}
+        <li>{{ course.code }} - {{ course.title }}</li>
+    {% empty %}
+        <li>No courses enrolled.</li>
+    {% endfor %}
+</ul>
+
+<h2>Student Profile</h2>
+
+{% if student.profile %}
+    <p><strong>Emergency Contact:</strong> {{ student.profile.emergency_contact }}</p>
+    <p><strong>National ID/Passport:</strong> {{ student.profile.national_id_or_passport }}</p>
+    <p><strong>Bio:</strong> {{ student.profile.bio }}</p>
+{% else %}
+    <p>No profile has been created.</p>
+{% endif %}
+
 <a href="{% url 'students:update' student.pk %}">Edit Student</a> |
 
 <a href="{% url 'students:delete' student.pk %}">Delete Student</a> |
