@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if student %}Edit Student{% else %}Register Student{% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% if student %}
+    <h1>Edit Student Details</h1>
+{% else %}
+    <h1>Register New Student</h1>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Registration Number:</label><br>
+    <input type="text" name="registration_number"
+           value="{{ student.registration_number|default:'' }}" required>
+    <br><br>
+
+    <label>First Name:</label><br>
+    <input type="text" name="first_name"
+           value="{{ student.first_name|default:'' }}" required>
+    <br><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="last_name"
+           value="{{ student.last_name|default:'' }}" required>
+    <br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email"
+           value="{{ student.email|default:'' }}" required>
+    <br><br>
+
+    <label>Date of Birth:</label><br>
+    <input type="date" name="date_of_birth"
+           value="{{ student.date_of_birth|date:'Y-m-d' }}" required>
+    <br><br>
+
+    <label>Admission Date:</label><br>
+    <input type="date" name="admission_date"
+           value="{{ student.admission_date|date:'Y-m-d' }}" required>
+    <br><br>
+
+    <label>
+        <input type="checkbox" name="is_active"
+        {% if student.is_active or not student %}checked{% endif %}>
+        Active Student
+    </label>
+
+    <br><br>
+
+    {% if student %}
+        <button type="submit">Update Student</button>
+    {% else %}
+        <button type="submit">Save Student</button>
+    {% endif %}
+
+</form>
+
+{% endblock %}
