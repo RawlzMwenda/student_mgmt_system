@@ -1,0 +1,14 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Course Details</h2>
+
+<p><strong>Course Code:</strong> {{ course.code }}</p>
+<p><strong>Course Title:</strong> {{ course.title }}</p>
+<p><strong>Credit Hours:</strong> {{ course.credit_hours }}</p>
+<p><strong>Department:</strong> {{ course.department.name }}</p>
+
+<a href="{% url 'academics:course_update' course.pk %}">Edit Course</a> |
+<a href="{% url 'academics:course_list' %}">Back to Courses</a>
+{% endblock %}

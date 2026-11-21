@@ -1,0 +1,16 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Department Form</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Department</button>
+</form>
+
+<a href="{% url 'academics:department_list' %}">Back to Departments</a>
+{% endblock %}
