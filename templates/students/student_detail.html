@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Student Details{% endblock %}
@@ -26,11 +27,13 @@
 
 <h2>Academic Information</h2>
 
-<p><strong>Department:</strong>
+<p>
+    <strong>Department:</strong>
     {{ student.department|default:"Not assigned" }}
 </p>
 
 <p><strong>Enrolled Courses:</strong></p>
+
 <ul>
     {% for course in student.courses.all %}
         <li>{{ course.code }} - {{ course.title }}</li>
@@ -49,9 +52,15 @@
     <p>No profile has been created.</p>
 {% endif %}
 
-<a href="{% url 'students:update' student.pk %}">Edit Student</a> |
+<hr>
 
-<a href="{% url 'students:delete' student.pk %}">Delete Student</a> |
+{% if perms.students.change_student %}
+    <a href="{% url 'students:update' student.pk %}">Edit Student</a> |
+{% endif %}
+
+{% if perms.students.delete_student %}
+    <a href="{% url 'students:delete' student.pk %}">Delete Student</a> |
+{% endif %}
 
 <a href="{% url 'students:list' %}">Back to Student List</a>
 

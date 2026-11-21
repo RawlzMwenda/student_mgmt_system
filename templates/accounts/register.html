@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Register Account{% endblock %}
+
+{% block content %}
+
+<h1>Create an Account</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+        <p>
+            {{ field.label_tag }}<br>
+            {{ field }}
+
+            {% for error in field.errors %}
+                <br>
+                <small>{{ error }}</small>
+            {% endfor %}
+        </p>
+    {% endfor %}
+
+    <button type="submit">Register</button>
+</form>
+
+{% endblock %}

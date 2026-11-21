@@ -28,6 +28,13 @@ class Student(models.Model):
         return f"{self.first_name} {self.last_name}"
     
 class StudentProfile(models.Model):
+    user = models.OneToOneField(
+    'auth.User',
+    on_delete=models.CASCADE,
+    null=True,
+    blank=True,
+    related_name='student_profile'
+)
     student = models.OneToOneField(
         Student,
         on_delete=models.CASCADE,

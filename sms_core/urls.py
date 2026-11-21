@@ -7,4 +7,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('students.urls')),
     path('academics/', include('academics.urls')),
+    path('accounts/', include('accounts.urls')),
 ]

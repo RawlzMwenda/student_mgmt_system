@@ -7,7 +7,73 @@
 
 <h1>Registered Students</h1>
 
-<a href="{% url 'students:create' %}">Register New Student</a>
+{% if perms.students.add_student %}
+    <a href="{% url 'students:create' %}">Register New Student</a>
+{% endif %}
+
+<hr>
+
+<h2>Search and Filter Students</h2>
+
+<form method="GET">
+
+    <label>Search by name or registration number:</label>
+    <input
+        type="text"
+        name="q"
+        value="{{ search_query }}"
+        placeholder="Enter name or registration number"
+    >
+
+    <br><br>
+
+    <label>Department:</label>
+
+    <select name="department">
+        <option value="">All Departments</option>
+
+        {% for department in departments %}
+            <option
+                value="{{ department.id }}"
+                {% if selected_department == department.id|stringformat:"s" %}
+                    selected
+                {% endif %}
+            >
+                {{ department.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Course:</label>
+
+    <select name="course">
+        <option value="">All Courses</option>
+
+        {% for course in courses %}
+            <option
+                value="{{ course.id }}"
+                {% if selected_course == course.id|stringformat:"s" %}
+                    selected
+                {% endif %}
+            >
+                {{ course.code }} - {{ course.title }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'students:list' %}">Clear Filters</a>
+
+</form>
+
+<hr>
+
+<h2>Student Records</h2>
 
 <table border="1" cellpadding="10">
     <thead>
@@ -28,6 +94,7 @@
             <td>{{ student.first_name }}</td>
             <td>{{ student.last_name }}</td>
             <td>{{ student.email }}</td>
+
             <td>
                 {% if student.is_active %}
                     Active
@@ -35,6 +102,7 @@
                     Inactive
                 {% endif %}
             </td>
+
             <td>
                 <a href="{% url 'students:detail' student.pk %}">
                     View
@@ -44,10 +112,42 @@
 
         {% empty %}
         <tr>
-            <td colspan="6">No students registered yet.</td>
+            <td colspan="6">No students found.</td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
+
+<br>
+
+<!-- Pagination -->
+
+<div>
+
+    {% if page_obj.has_previous %}
+        <a href="?q={{ search_query|urlencode }}&department={{ selected_department }}&course={{ selected_course }}&page=1">
+            First
+        </a>
+
+        <a href="?q={{ search_query|urlencode }}&department={{ selected_department }}&course={{ selected_course }}&page={{ page_obj.previous_page_number }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?q={{ search_query|urlencode }}&department={{ selected_department }}&course={{ selected_course }}&page={{ page_obj.next_page_number }}">
+            Next
+        </a>
+
+        <a href="?q={{ search_query|urlencode }}&department={{ selected_department }}&course={{ selected_course }}&page={{ page_obj.paginator.num_pages }}">
+            Last
+        </a>
+    {% endif %}
+
+</div>
 
 {% endblock %}
