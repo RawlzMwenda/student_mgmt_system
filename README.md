@@ -32,7 +32,7 @@ The system provides user authentication, role-based access control, student mana
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/RawlzMwenda/student_mgmt_system.git
 cd student_mgmt_system
 ```
 
