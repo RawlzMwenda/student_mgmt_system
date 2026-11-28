@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from django.urls import path, include
 
@@ -8,4 +9,5 @@ urlpatterns = [
     path('', include('students.urls')),
     path('academics/', include('academics.urls')),
     path('accounts/', include('accounts.urls')),
+    path('api/', include('api.urls')),
 ]
